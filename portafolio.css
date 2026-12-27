@@ -1,0 +1,270 @@
+/* =========================================================
+   Portafolio de Luis José López — estilos propios
+   (usa los tokens y componentes de styles.css)
+   ========================================================= */
+
+/* ---------- Hero ---------- */
+.pf-name { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .98; margin-bottom: 1.25rem; }
+.pf-role {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+  font-family: var(--font-head); font-weight: 600; font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  color: var(--white); margin-bottom: 1.2rem;
+}
+.pf-role-sep { width: 26px; height: 2px; background: var(--teal); border-radius: 2px; }
+.pf-hero-visual { aspect-ratio: auto; max-width: 560px; }
+.pf-hero-frame {
+  position: relative; z-index: 1; margin: 0; width: 100%;
+  background: var(--white); border-radius: 22px; padding: 10px;
+  box-shadow: 0 30px 80px rgba(10, 20, 70, .45);
+  animation: bob 8s ease-in-out infinite;
+  transform: rotate(-1.5deg);
+}
+.pf-hero-frame img { width: 100%; height: auto; border-radius: 14px; }
+.pf-hero-frame figcaption {
+  position: absolute; left: 22px; bottom: -18px;
+  background: var(--teal); color: var(--white); padding: .55rem 1rem; border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(7, 157, 165, .35);
+}
+.pf-hero-frame .dot-label { color: var(--white); font-size: .72rem; }
+
+/* ---------- Perfil (blueprint oscuro) ---------- */
+#perfil.blueprint { background: linear-gradient(180deg, var(--indigo-900) 0%, #2A3489 100%); }
+#perfil.blueprint::before {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 220px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 220px);
+}
+#perfil.blueprint::after { right: -160px; top: 30%; }
+.pf-perfil-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+.pf-perfil .eyebrow { color: #9FE3E7; }
+.pf-perfil .section-title { color: var(--white); }
+.pf-perfil .lead { color: rgba(255, 255, 255, .85); }
+.pf-years { display: flex; align-items: center; gap: 1.2rem; margin-top: 2rem; }
+.pf-years-num {
+  font-family: var(--font-head); font-weight: 800; font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: 1;
+  color: #8FE3E8;
+}
+.pf-years-label { max-width: 14ch; font-weight: 600; line-height: 1.35; color: rgba(255, 255, 255, .85); }
+
+.pf-pillars { display: grid; gap: 1rem; }
+.pf-pillar {
+  display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem 1.5rem;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--radius);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform .35s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+.pf-pillar h3 { color: var(--white); font-size: 1.35rem; font-weight: 700; }
+.pf-pillar-icon {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; flex: none;
+  background: rgba(7, 157, 165, .25); color: #9FE3E7;
+  transition: background-color .35s var(--ease), color .35s var(--ease), transform .45s var(--ease);
+}
+.pf-pillar-icon svg { width: 26px; height: 26px; }
+.pf-pillar:hover { transform: translateX(8px); background: rgba(255, 255, 255, .1); border-color: rgba(143, 227, 232, .6); box-shadow: 0 18px 40px rgba(5, 10, 50, .35); }
+.pf-pillar:hover .pf-pillar-icon { background: var(--teal); color: var(--white); transform: rotate(-8deg) scale(1.08); }
+
+/* ---------- Formación (blueprint claro) ---------- */
+.pf-formacion { background: var(--gray-50); }
+.pf-edu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: none; }
+.pf-edu-item {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 1rem; min-height: 260px;
+  padding: 2rem 1.75rem; border-radius: 20px;
+  background: var(--white); border: 1px solid #E1EEF0; box-shadow: var(--shadow-md);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+}
+.pf-edu-item::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--gradient);
+  transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease);
+}
+.pf-edu-item:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(7, 157, 165, .4); }
+.pf-edu-item:hover::before { transform: scaleX(1); }
+.pf-edu-num {
+  position: absolute; right: 1.2rem; bottom: -1.2rem; z-index: -1;
+  font-family: var(--font-head); font-weight: 800; font-size: 7rem; line-height: 1; color: var(--teal-50);
+}
+.pf-edu-icon {
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px;
+  background: var(--teal-50); color: var(--teal);
+  transition: background-color .35s var(--ease), color .35s var(--ease), transform .45s var(--ease);
+}
+.pf-edu-icon svg { width: 28px; height: 28px; }
+.pf-edu-item:hover .pf-edu-icon { background: var(--teal); color: var(--white); transform: rotate(-8deg) scale(1.08); }
+.pf-edu-item h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; margin-top: auto; }
+.pf-edu-inst {
+  display: inline-flex; align-self: flex-start; padding: .35rem .8rem; border-radius: 999px;
+  background: var(--navy); color: var(--white); font-weight: 700; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+}
+
+/* ---------- Habilidades (blueprint oscuro + bloques) ---------- */
+#habilidades.blueprint { background: linear-gradient(180deg, #2A3489 0%, var(--blue-700) 55%, #2F62AC 100%); }
+#habilidades.blueprint::after { left: -200px; top: 10%; background: var(--blue-400); }
+#habilidades .split-head, #habilidades .services { box-shadow: 0 30px 70px rgba(8, 14, 60, .35); }
+.pf-skills .service-card { min-height: 240px; }
+
+/* ---------- Proyectos ---------- */
+.pf-proyectos { background: var(--white); }
+.pf-projects { display: grid; }
+.pf-project {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start; padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid rgba(23, 58, 114, .12);
+}
+.pf-project:first-child { border-top: 0; padding-top: 1rem; }
+.pf-project:nth-child(even) .pf-info { order: 2; }
+.pf-info { position: sticky; top: 100px; }
+.pf-num {
+  display: block; font-family: var(--font-head); font-weight: 800; line-height: 1;
+  font-size: clamp(3.5rem, 7vw, 5.5rem); color: transparent; -webkit-text-stroke: 1.5px rgba(7, 157, 165, .55);
+  margin-bottom: .75rem;
+}
+.pf-info .dot-label { color: var(--teal); margin-bottom: .8rem; }
+.pf-title { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+.pf-desc { color: var(--text); font-size: 1.05rem; }
+
+.pf-gallery { display: grid; gap: 1rem; }
+.pf-g2 { grid-template-columns: 1fr 1fr; }
+.pf-g3 { grid-template-columns: 1fr 1fr; }
+.pf-g3 .pf-shot:first-child { grid-column: 1 / -1; }
+.pf-shot {
+  position: relative; display: block; overflow: hidden; width: 100%; padding: 10px;
+  border: 1px solid #E1EEF0; border-radius: 16px; background: var(--white); cursor: zoom-in;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease);
+}
+.pf-shot img {
+  width: 100%; height: clamp(200px, 26vw, 320px); object-fit: contain; border-radius: 10px;
+  background: var(--white); transition: transform .8s var(--ease);
+}
+.pf-g1 .pf-shot img, .pf-g3 .pf-shot:first-child img { height: clamp(240px, 32vw, 420px); }
+.pf-shot::after {
+  content: "Ampliar"; position: absolute; right: 18px; bottom: 18px;
+  padding: .45rem .9rem .45rem 2.1rem; border-radius: 999px;
+  background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3M11 8v6M8 11h6'/%3E%3C/svg%3E") no-repeat .8rem center / 16px;
+  color: var(--white); font-size: .8rem; font-weight: 600;
+  opacity: 0; transform: translateY(8px); transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.pf-shot:hover { border-color: rgba(7, 157, 165, .5); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.pf-shot:hover img { transform: scale(1.04); }
+.pf-shot:hover::after, .pf-shot:focus-visible::after { opacity: 1; transform: none; }
+
+/* ---------- Contacto del gerente ---------- */
+.pf-contact {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--gradient); color: var(--white); padding: clamp(5rem, 9vw, 8rem) 0 clamp(6rem, 10vw, 9rem);
+}
+.pf-contact .statement-dots { mask-image: radial-gradient(ellipse at 15% 30%, #000, transparent 60%); -webkit-mask-image: radial-gradient(ellipse at 15% 30%, #000, transparent 60%); }
+.pf-contact-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: end; }
+.pf-contact-title { color: var(--white); font-weight: 800; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -.015em; }
+.pf-contact-links { display: grid; gap: 1rem; }
+.pf-contact-row {
+  display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border-radius: 16px;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); color: var(--white);
+  font-weight: 600; font-size: 1.05rem; word-break: break-word;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), transform .35s var(--ease);
+}
+.pf-contact-row small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9FE3E7; }
+.pf-contact-row:hover { background: rgba(255, 255, 255, .14); border-color: rgba(143, 227, 232, .7); transform: translateX(6px); }
+.pf-contact-icon {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; flex: none;
+  background: rgba(7, 157, 165, .35); color: var(--white);
+}
+.pf-contact-icon svg { width: 22px; height: 22px; }
+.pf-contact .circle-link { margin-top: .5rem; }
+
+.pf-footer { padding-top: 4rem; }
+
+/* ---------- Visor de imágenes ---------- */
+.lightbox {
+  width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--white);
+  display: none; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .35s var(--ease), overlay .35s allow-discrete, display .35s allow-discrete;
+}
+.lightbox[open] { display: flex; opacity: 1; }
+@starting-style { .lightbox[open] { opacity: 0; } }
+.lightbox::backdrop { background: rgba(14, 18, 60, .9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: min(1200px, 86vw); }
+.lb-img {
+  max-width: 100%; max-height: 78vh; object-fit: contain; background: var(--white);
+  border-radius: 12px; padding: 8px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  transition: opacity .3s var(--ease), transform .45s var(--ease);
+}
+.lb-img.switching { opacity: 0; transform: scale(.97); }
+.lb-caption { display: flex; gap: .8rem; align-items: center; font-size: .95rem; text-align: center; }
+.lb-count { padding: .25rem .65rem; border-radius: 999px; background: var(--teal); font-weight: 700; font-size: .8rem; }
+.lb-btn {
+  position: absolute; display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .12); color: var(--white); transition: background-color .25s, transform .3s var(--ease);
+}
+.lb-btn svg { width: 24px; height: 24px; }
+.lb-btn:hover { background: var(--teal); transform: scale(1.08); }
+.lb-close { top: 1.2rem; right: 1.2rem; }
+.lb-prev { left: 1.2rem; top: 50%; translate: 0 -50%; }
+.lb-next { right: 1.2rem; top: 50%; translate: 0 -50%; }
+.lightbox[open] .lb-figure { animation: optionIn .45s var(--ease) both; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .pf-perfil-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pf-edu { grid-template-columns: 1fr; }
+  .pf-edu-item { min-height: 0; }
+  .pf-project { grid-template-columns: 1fr; }
+  .pf-project:nth-child(even) .pf-info { order: 0; }
+  .pf-info { position: static; }
+  .pf-contact-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .pf-hero-visual { max-width: 420px; }
+  .pf-hero-frame { transform: none; }
+}
+@media (max-width: 640px) {
+  .pf-g2, .pf-g3 { grid-template-columns: 1fr; }
+  .pf-shot img, .pf-g1 .pf-shot img, .pf-g3 .pf-shot:first-child img { height: 230px; }
+  .lb-prev, .lb-next { top: auto; bottom: 1.2rem; translate: none; }
+  .lb-prev { left: calc(50% - 64px); }
+  .lb-next { right: calc(50% - 64px); }
+  .lb-img { max-height: 68vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-hero-frame { animation: none; }
+}
+
+.pf-skills-title { font-size: clamp(2.1rem, 4.6vw, 4rem); }
+
+/* Logo del programa: aparece al pasar el cursor
+   (prefijo .js .pf-skills .service-card para ganar a las reglas de .clip-reveal > *) */
+.js .pf-skills .service-card .pf-logo, .pf-skills .pf-logo {
+  position: absolute; top: 1.4rem; right: 1.4rem; z-index: 1;
+  width: clamp(84px, 8vw, 108px); aspect-ratio: 1; padding: 8px;
+  background: var(--white); border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(8, 14, 60, .3), 0 0 0 1px rgba(23, 58, 114, .08);
+  opacity: 0; transform: translateY(18px) rotate(8deg) scale(.6);
+  transition: opacity .35s var(--ease), transform .6s cubic-bezier(.34, 1.56, .64, 1);
+  transition-delay: 0s;
+  pointer-events: none;
+}
+.pf-skills .pf-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+/* En filas: el logo aparece centrado a la derecha, sobre el número grande */
+#habilidades .pf-skills .pf-logo { top: 50%; right: clamp(1.2rem, 3vw, 2.4rem); margin-top: calc(clamp(84px, 8vw, 108px) / -2); }
+.js .pf-skills .service-card:hover .pf-logo, .pf-skills .service-card:hover .pf-logo { opacity: 1; transform: none; }
+.js .pf-skills .service-card.done .service-icon { transition: opacity .3s var(--ease), transform .45s var(--ease); }
+.js .pf-skills .service-card.done:hover .service-icon { opacity: 0; transform: scale(.6); }
+/* Pantallas táctiles: sin hover, el logo se muestra siempre */
+@media (hover: none) {
+  .js .pf-skills .service-card .pf-logo, .pf-skills .pf-logo { opacity: 1; transform: none; width: 72px; border-radius: 18px; }
+  #habilidades .pf-skills .pf-logo { margin-top: -36px; right: .8rem; }
+  .pf-skills .service-icon { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .js .pf-skills .service-card .pf-logo { transform: none !important; opacity: 0 !important; transition: opacity .2s; }
+  .js .pf-skills .service-card:hover .pf-logo { opacity: 1 !important; }
+}
+
+/* Perfil: tarjetas que abren una lámina tipo plano (igual que Nosotros) */
+.pf-pillar { position: relative; }
+.pf-pillar .pillar-hint { margin-left: auto; }
+.pf-pillar:hover .pillar-hint, .pf-pillar:focus-within .pillar-hint { opacity: 1; transform: translateY(-2px); }
+.pf-pillar:hover .pillar-hint b { transform: rotate(90deg); }
+.bp-sheet-text ul.bp-list-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .bp-sheet-text ul.bp-list-2 { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .pf-pillar .pillar-hint { display: none; } }

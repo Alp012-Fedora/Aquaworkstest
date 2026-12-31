@@ -308,9 +308,7 @@
   });
 
   /* ---------- Selector de servicio de correo ---------- */
-  const DEFAULT_EMAIL = 'luis@aquaworking.com';
-  // Las solicitudes del formulario «Envíenos un mensaje» llegan a este correo
-  const FORM_EMAIL = 'ing.luisjoselopez@gmail.com';
+  const DEFAULT_EMAIL = 'ing.luisjoselopez@gmail.com';
   const dialog = document.getElementById('mail-dialog');
   let openMailChooser = ({ to = DEFAULT_EMAIL, subject = '', body = '' } = {}) => {
     const params = [subject && `subject=${encodeURIComponent(subject)}`, body && `body=${encodeURIComponent(body)}`].filter(Boolean).join('&');
@@ -443,7 +441,7 @@
       setTimeout(() => {
         submitBtn.classList.remove('loading');
         submitBtn.disabled = false;
-        openMailChooser({ to: FORM_EMAIL, subject, body, fromForm: true });
+        openMailChooser({ subject, body, fromForm: true });
       }, 500);
     });
 
